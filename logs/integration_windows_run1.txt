@@ -1,0 +1,7 @@
+﻿Запуск 1, 2026-11-29 15:39:59, код виходу 0, тривалість 22 с
+00:00 +0: loading Z:/12/task_list_tests/integration_test/app_test.dart
+Building Windows application...                                    14,7s
+√ Built build\windows\x64\runner\Debug\task_list.exe
+00:00 +0: E2E: перевірка назви, додавання, відмітка
+00:03 +1: (tearDownAll)
+00:03 +1: All tests passed!

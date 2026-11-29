@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Тричі запускає E2E-сценарій на емуляторі та зберігає результат кожного запуску.
+set -u -o pipefail
+
+mkdir -p maestro-results
+adb install -r build/app/outputs/flutter-apk/app-debug.apk || exit 1
+maestro --version | tee maestro-results/version.txt
+
+failed=0
+for i in 1 2 3; do
+  mkdir -p "maestro-results/run$i"
+  # takeScreenshot зберігає PNG у поточну папку, тому запуск іде з папки run.
+  if (cd "maestro-results/run$i" &&
+    maestro test ../../.maestro/add_task.yaml 2>&1 | tee output.txt); then
+    result=PASSED
+  else
+    result=FAILED
+    failed=1
+  fi
+  echo "Run $i: $result" | tee -a maestro-results/summary.txt
+done
+
+cat maestro-results/summary.txt >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+exit $failed

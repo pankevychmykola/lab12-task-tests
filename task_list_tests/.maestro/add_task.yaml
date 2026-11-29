@@ -1,0 +1,45 @@
+# E2E-сценарій Maestro для Android: додавання завдання та лічильник.
+# inputText у Maestro на Android не вводить кирилицю, тому назва латиницею.
+# id — це Semantics(identifier: ...) з коду застосунку.
+appId: com.example.task_list
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "add_task_fab"
+    timeout: 60000
+- assertVisible: "1/3"
+
+# Негативний крок: порожнє поле
+- tapOn:
+    id: "add_task_fab"
+- tapOn:
+    id: "add_task_button"
+- assertVisible: ".*Введіть назву завдання.*"
+- takeScreenshot: maestro_empty_title
+
+# Граничний крок: лише пробіли
+- tapOn:
+    id: "task_title_field"
+- inputText: "    "
+- tapOn:
+    id: "add_task_button"
+- assertVisible: ".*Введіть назву завдання.*"
+
+# Позитивний крок
+- tapOn:
+    id: "task_title_field"
+- eraseText: 10
+- inputText: "Buy milk"
+- tapOn:
+    id: "add_task_button"
+- assertVisible: ".*Buy milk.*"
+- assertVisible: "1/4"
+- takeScreenshot: maestro_task_added
+
+# Відмітка виконаним
+- tapOn:
+    id: "task_tile_2"
+- assertVisible: "2/4"
+- takeScreenshot: maestro_task_done
