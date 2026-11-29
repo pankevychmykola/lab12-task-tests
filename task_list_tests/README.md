@@ -1,17 +1,27 @@
-# task_list
+# Список завдань: автоматизоване тестування
 
-A new Flutter project.
+Лабораторна робота №12. Застосунок Flutter із ЛР9 з unit-, widget- та E2E-тестами.
 
-## Getting Started
+## Структура
 
-This project is a starting point for a Flutter application.
+| Шлях | Вміст |
+|---|---|
+| `features/` | тест-кейси Gherkin |
+| `test/` | unit- та widget-тести (`flutter_test`, `mocktail`) |
+| `integration_test/` | E2E-тест для Windows desktop |
+| `.maestro/add_task.yaml` | E2E-сценарій Maestro для Android |
+| `ci/run_maestro.sh` | три запуски Maestro в CI |
 
-A few resources to get you started if this is your first Flutter project:
+## Запуск
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter test integration_test/app_test.dart -d windows
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## CI
+
+- `push`: аналіз і `flutter test`.
+- `pull_request`: Maestro на Android-емуляторі.
