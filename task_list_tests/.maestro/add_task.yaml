@@ -3,8 +3,9 @@
 # id — це Semantics(identifier: ...) з коду застосунку.
 appId: com.example.task_list
 ---
-- launchApp:
-    clearState: true
+# Без clearState: стан живе лише в пам'яті, тож перезапуск уже його скидає.
+# Із clearState повторні запуски на емуляторі CI не стартували застосунок.
+- launchApp
 - extendedWaitUntil:
     visible:
       id: "add_task_fab"
